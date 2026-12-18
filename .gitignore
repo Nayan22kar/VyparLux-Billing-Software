@@ -1,0 +1,12 @@
+﻿*.class
+*.log
+*.tmp
+.idea/
+*.iml
+build/
+target/
+out/
+.env
+.DS_Store
+Thumbs.db
+~$*.docx
