@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VyaparLux · Start the business workspace</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#251a39;background:#f7f4fb}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#e7dcfa,transparent 34%),radial-gradient(circle at 90% 85%,#eee7fa,transparent 30%),#f7f4fb}.card{width:min(680px,100%);padding:clamp(26px,6vw,54px);background:white;border:1px solid #e7def3;border-radius:24px;box-shadow:0 24px 70px #321b5c1c}header{display:flex;align-items:center;gap:14px;color:#673ab7;font-weight:800;font-size:21px}header img{width:52px;height:52px;object-fit:contain}h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:30px 0 12px}p{color:#6d667a;line-height:1.7}.alert{padding:14px 16px;background:#fff5df;border-left:4px solid #dd9c24;border-radius:8px;color:#624617;margin:22px 0}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.button{display:inline-block;padding:13px 18px;text-decoration:none;border-radius:10px;font-weight:750}.primary{background:#673ab7;color:white}.secondary{background:#f0e9fa;color:#55308f}.steps{color:#6d667a;line-height:1.8;font-size:14px}.tiny{font-size:12px}code{background:#f1edf6;padding:2px 5px;border-radius:4px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header><img src="assets/VyaparLux_logo.png" alt=""><span>VyaparLux</span></header>
+    <h1>Open your billing workspace</h1>
+    <p>The MySQL-backed billing app runs on Java Servlets under Tomcat. Opening the preview as a file does not start Java or connect to MySQL.</p>
+    <div class="alert" id="modeNote"><strong>Preview/file mode.</strong> Start Tomcat, then open the workspace below. Creating an account there will add your user and company records to <code>vyaparlux_db</code>.</div>
+    <div class="actions"><a class="button primary" id="openApp" href="http://localhost:8080/VyaparLux/">Open MySQL Business App</a><a class="button secondary" href="preview.html">View original invoice preview</a></div>
+    <ol class="steps"><li>Import this project into NetBeans/Eclipse as a web project configured for Tomcat 11.</li><li>Run <code>database/vyaparlux.sql</code> once in MySQL Workbench.</li><li>Start the project on Tomcat and visit the app URL above.</li><li>Register your business account. The empty tables you saw are expected until you do this in the running app.</li></ol>
+    <p class="tiny">Database connection code: <code>src/main/java/com/vyaparlux/util/DBConnection.java</code>. Do not enter database credentials in this page.</p>
+  </main>
+  <script>if(location.protocol!=='file:'){document.querySelector('#modeNote').innerHTML='<strong>Tomcat/web mode.</strong> You are on the server. This button opens the Java application in the current Tomcat context.';document.querySelector('#openApp').href='login.jsp';}</script>
+</body>
+</html>
